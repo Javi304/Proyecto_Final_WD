@@ -1,0 +1,77 @@
+<h2>Movimientos de stock</h2>
+
+<div *ngIf="error" style="color:red; margin-bottom:10px;">
+  {{ error }}
+</div>
+
+<div style="margin-bottom: 15px;">
+  <label>Filtrar por producto:</label>
+  <select [(ngModel)]="filtroProductoId" name="filtroProductoId">
+    <option [ngValue]="0">-- Todos --</option>
+    <option *ngFor="let p of productos" [ngValue]="p.id">
+      {{ p.nombre }}
+    </option>
+  </select>
+  <button (click)="aplicarFiltro()" style="margin-left: 5px;">Aplicar</button>
+</div>
+
+<div style="margin-bottom: 20px; border: 1px solid #ccc; padding: 10px; max-width: 500px;">
+  <h3>Registrar movimiento</h3>
+
+  <div style="margin-bottom: 8px;">
+    <label>Producto:</label><br>
+    <select [(ngModel)]="formMovimiento.productoId" name="productoId" style="width: 100%;">
+      <option [ngValue]="0">-- Selecciona un producto --</option>
+      <option *ngFor="let p of productos" [ngValue]="p.id">
+        {{ p.nombre }}
+      </option>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Tipo:</label><br>
+    <select [(ngModel)]="formMovimiento.tipo" name="tipo">
+      <option *ngFor="let t of tipos" [ngValue]="t">{{ t }}</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Cantidad:</label><br>
+    <input type="number" [(ngModel)]="formMovimiento.cantidad" name="cantidad" min="1">
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Descripción (opcional):</label><br>
+    <input type="text" [(ngModel)]="formMovimiento.descripcion" name="descripcion" style="width: 100%;">
+  </div>
+
+  <button (click)="registrarMovimiento()">Registrar</button>
+  <button type="button" (click)="limpiarFormulario()" style="margin-left: 5px;">Limpiar</button>
+</div>
+
+<div *ngIf="cargando">Cargando...</div>
+
+<table *ngIf="!cargando && movimientos.length > 0" border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Producto</th>
+      <th>Tipo</th>
+      <th>Cantidad</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of movimientos">
+      <td>{{ m.fecha }}</td>
+      <td>{{ nombreProducto(m.productoId) }}</td>
+      <td>{{ m.tipo }}</td>
+      <td>{{ m.cantidad }}</td>
+      <td>{{ m.descripcion }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!cargando && movimientos.length === 0">
+  No hay movimientos registrados.
+</div>

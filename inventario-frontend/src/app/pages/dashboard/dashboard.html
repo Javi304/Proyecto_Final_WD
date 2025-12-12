@@ -1,0 +1,48 @@
+<h2>Dashboard</h2>
+
+<div *ngIf="error" style="color:red; margin-bottom:10px;">
+  {{ error }}
+</div>
+
+<div *ngIf="cargando">
+  Cargando datos...
+</div>
+
+<div *ngIf="!cargando">
+  
+  <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+    <div style="border: 1px solid #ccc; padding: 10px; min-width: 150px;">
+      <h3>Total categorías</h3>
+      <p style="font-size: 24px; font-weight: bold;">{{ totalCategorias }}</p>
+    </div>
+
+    <div style="border: 1px solid #ccc; padding: 10px; min-width: 150px;">
+      <h3>Total productos</h3>
+      <p style="font-size: 24px; font-weight: bold;">{{ totalProductos }}</p>
+    </div>
+  </div>
+
+  
+  <h3>Productos con stock bajo (menos de {{ 5 }})</h3>
+
+  <table *ngIf="productosBajoStock.length > 0" border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Stock actual</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productosBajoStock">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.stockActual }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="productosBajoStock.length === 0">
+    No hay productos con stock bajo.
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<h2>Productos</h2>
+
+<div *ngIf="error" style="color:red; margin-bottom:10px;">
+  {{ error }}
+</div>
+
+<div style="margin-bottom: 10px;">
+  <label>Buscar por nombre:</label>
+  <input type="text" [(ngModel)]="filtroNombre" name="filtroNombre">
+  <button (click)="buscar()">Buscar</button>
+</div>
+
+<div style="margin-bottom: 20px; border: 1px solid #ccc; padding: 10px; max-width: 500px;">
+  <h3>{{ editando ? 'Editar producto' : 'Nuevo producto' }}</h3>
+
+  <div style="margin-bottom: 8px;">
+    <label>Nombre:</label><br>
+    <input type="text" [(ngModel)]="formProducto.nombre" name="nombre" style="width: 100%;">
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Descripción:</label><br>
+    <input type="text" [(ngModel)]="formProducto.descripcion" name="descripcion" style="width: 100%;">
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Precio:</label><br>
+    <input type="number" [(ngModel)]="formProducto.precio" name="precio" style="width: 100%;">
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Stock actual:</label><br>
+    <input type="number" [(ngModel)]="formProducto.stockActual" name="stockActual" style="width: 100%;">
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Categoría:</label><br>
+    <select [(ngModel)]="formProducto.categoriaId" name="categoriaId" style="width: 100%;">
+      <option [ngValue]="0">-- Selecciona una categoría --</option>
+      <option *ngFor="let c of categorias" [ngValue]="c.id">{{ c.nombre }}</option>
+    </select>
+  </div>
+
+  <button (click)="guardarProducto()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+  <button type="button" (click)="nuevaProducto()" style="margin-left: 5px;">
+    Limpiar
+  </button>
+</div>
+
+<div *ngIf="cargando">Cargando...</div>
+
+
+<table *ngIf="!cargando && productos.length > 0" border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Categoría</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productos">
+      <td>{{ p.id }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.descripcion }}</td>
+      <td>{{ p.precio }}</td>
+      <td>{{ p.stockActual }}</td>
+      <td>{{ p.categoriaNombre }}</td>
+      <td>
+        <button (click)="editarProducto(p)">Editar</button>
+        <button (click)="eliminarProducto(p)" style="margin-left: 5px;">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!cargando && productos.length === 0">
+  No hay productos registrados.
+</div>
+
+
+<div *ngIf="totalPages > 1" style="margin-top:10px;">
+  <button (click)="paginaAnterior()" [disabled]="page === 0">Anterior</button>
+  <span style="margin: 0 10px;">
+    Página {{ page + 1 }} de {{ totalPages }}
+  </span>
+  <button (click)="paginaSiguiente()" [disabled]="page >= totalPages - 1">Siguiente</button>
+</div>

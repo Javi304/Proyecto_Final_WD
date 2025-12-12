@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">
+  <span>{{ (title() ) }}</span>
+
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/dashboard">Inicio</a>
+  <a mat-button routerLink="/categorias">Categorías</a>
+  <a mat-button routerLink="/productos">Productos</a>
+  <a mat-button routerLink="/movimientos">Movimientos</a>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>

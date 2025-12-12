@@ -1,0 +1,55 @@
+<h2>Categorías</h2>
+
+<div *ngIf="error" style="color: red; margin-bottom: 10px;">
+  {{ error }}
+</div>
+
+<div style="margin-bottom: 20px; border: 1px solid #ccc; padding: 10px; max-width: 400px;">
+  <h3>{{ editando ? 'Editar categoría' : 'Nueva categoría' }}</h3>
+
+  <div style="margin-bottom: 8px;">
+    <label>Nombre:</label><br>
+    <input type="text" [(ngModel)]="formCategoria.nombre" name="nombre" style="width: 100%;">
+  </div>
+
+  <div style="margin-bottom: 8px;">
+    <label>Descripción:</label><br>
+    <input type="text" [(ngModel)]="formCategoria.descripcion" name="descripcion" style="width: 100%;">
+  </div>
+
+  <button (click)="guardarCategoria()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+  <button type="button" (click)="nuevaCategoria()" style="margin-left: 5px;">
+    Limpiar
+  </button>
+</div>
+
+<div *ngIf="cargando">Cargando...</div>
+
+
+<table *ngIf="!cargando && categorias.length > 0" border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of categorias">
+      <td>{{ c.id }}</td>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.descripcion }}</td>
+      <td>
+        <button (click)="editarCategoria(c)">Editar</button>
+        <button (click)="eliminarCategoria(c)" style="margin-left: 5px;">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!cargando && categorias.length === 0">
+  No hay categorías registradas.
+</div>
